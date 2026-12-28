@@ -1,45 +1,46 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-editorial: "Cormorant Garamond", ui-serif, Georgia, serif;
 
-  --color-obsidian: #06070b;
-  --color-midnight: #0b1224;
-  --color-ink: #0f172a;
-  --color-electric: #2e5bff;
-  --color-electric-bright: #4d74ff;
-  --color-coral: #ff4d4d;
-  --color-exhibition: #f5f7fb;
-  --color-mist: #94a3b8;
+  --color-canvas: #f2f4f8;
+  --color-canvas-warm: #eef1f7;
+  --color-surface: #ffffff;
+  --color-ink: #0d1429;
+  --color-ink-soft: #4e5970;
+  --color-electric: #2450ff;
+  --color-electric-soft: #e6ecff;
+  --color-coral: #f04e45;
+  --color-midnight: #0d1429;
 }
 
 @layer base {
   html {
-    background-color: #06070b;
-    color: #f5f7fb;
+    background-color: #f2f4f8;
+    color: #0d1429;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     overflow-x: clip;
   }
 
   body {
-    background-color: #06070b;
-    color: #f5f7fb;
+    background-color: #f2f4f8;
+    color: #0d1429;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: #2e5bff;
+    background-color: #2450ff;
     color: #ffffff;
   }
 
   :focus-visible {
-    outline: 2px solid #4d74ff;
-    outline-offset: 2px;
+    outline: 2px solid #2450ff;
+    outline-offset: 3px;
   }
 }
 
@@ -51,13 +52,61 @@
   font-family: var(--font-editorial);
 }
 
-/* Subtle exhibition grain overlay (pointer-events none, fixed low contrast) */
-.exhibition-grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
-  background-size: 24px 24px;
+/* Organic morphing atmospheric blob animation (GPU transform + gentle radius drift) */
+@keyframes blobFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(24px, -20px, 0) scale(1.06) rotate(4deg);
+  }
+  66% {
+    transform: translate3d(-18px, 16px, 0) scale(0.96) rotate(-3deg);
+  }
 }
 
-/* Smooth marquee track for discipline divider */
+@keyframes blobFloatAlt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-26px, -18px, 0) scale(1.08) rotate(-5deg);
+  }
+}
+
+.organic-blob {
+  border-radius: 61% 39% 54% 46% / 44% 58% 42% 56%;
+  animation: blobFloat 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.organic-blob-alt {
+  border-radius: 42% 58% 36% 64% / 56% 39% 61% 44%;
+  animation: blobFloatAlt 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes subtleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.gentle-float {
+  animation: subtleFloat 6.5s ease-in-out infinite;
+}
+
+.gentle-float-delayed {
+  animation: subtleFloat 7.5s ease-in-out 1.4s infinite;
+}
+
+/* Soft editorial marquee */
 @keyframes marqueeSlide {
   from {
     transform: translate3d(0, 0, 0);
@@ -70,37 +119,64 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marqueeSlide 32s linear infinite;
+  animation: marqueeSlide 38s linear infinite;
 }
 
 .marquee-track:hover {
   animation-play-state: paused;
 }
 
+/* Smooth category collection reveal */
+@keyframes collectionReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.collection-reveal {
+  animation: collectionReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hide scrollbars cleanly where appropriate */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .marquee-track {
-    animation: none;
+  .organic-blob,
+  .organic-blob-alt,
+  .gentle-float,
+  .gentle-float-delayed,
+  .marquee-track,
+  .collection-reveal {
+    animation: none !important;
   }
 }
 
-/* Custom scrollbar for dark exhibition surfaces */
+/* Refined light gallery scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #06070b;
+  background: #f2f4f8;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.28);
+  background: rgba(13, 20, 41, 0.18);
   border-radius: 9999px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(46, 91, 255, 0.6);
+  background: rgba(36, 80, 255, 0.55);
 }

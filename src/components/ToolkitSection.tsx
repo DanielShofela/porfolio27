@@ -7,53 +7,51 @@ interface Props {
 
 export const ToolkitSection: React.FC<Props> = ({ skills }) => {
   return (
-    <section className="relative py-24 md:py-28 px-5 md:px-10 bg-[#06070B] border-t border-white/10">
-      <div className="max-w-[1440px] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+    <section className="relative py-20 md:py-24 px-5 md:px-10 bg-[#F2F4F8]">
+      <div className="max-w-[1380px] mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <p className="font-editorial italic text-xl text-[#4D74FF] mb-2">
+            <p className="font-editorial italic text-xl sm:text-2xl text-[#2450FF] mb-1.5">
               Studio Stack
             </p>
             <h2
-              className="font-display font-bold text-white tracking-[-0.035em] leading-none"
+              className="font-display font-extrabold text-[#0D1429] tracking-[-0.04em] leading-none"
               style={{ fontSize: 'clamp(2.1rem, 4vw, 3.5rem)' }}
             >
               Creative Toolkit
             </h2>
           </div>
-          <p className="text-sm text-slate-400 max-w-md leading-relaxed">
-            Software and tools used across graphic design, identity systems, motion graphics, and video editing. Editable from /admin.
+          <p className="text-sm text-[#4E5970] max-w-md leading-relaxed">
+            Software and tools across graphic design, visual identity, motion, and video editing. Editable in /admin.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-white/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {skills.map((skill) => (
             <div
               key={skill.id}
-              className="p-7 md:p-8 border-r border-b border-white/10 bg-[#06070B] hover:bg-[#0B1224] transition-colors flex flex-col justify-between gap-6"
+              className="group p-7 rounded-[32px] bg-white shadow-[0_14px_40px_-20px_rgba(13,20,41,0.1)] hover:shadow-[0_24px_54px_-20px_rgba(36,80,255,0.2)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between gap-6"
             >
               <div className="flex items-start justify-between gap-4">
                 <div
-                  className="w-12 h-12 border flex items-center justify-center font-display font-bold text-lg tracking-tight shrink-0"
+                  className="w-13 h-13 rounded-2xl flex items-center justify-center font-display font-bold text-lg tracking-tight shrink-0 text-white shadow-md"
                   style={{
-                    borderColor: `${skill.iconColor || '#2E5BFF'}66`,
-                    color: skill.iconColor || '#4D74FF',
-                    backgroundColor: `${skill.iconColor || '#2E5BFF'}12`,
+                    backgroundColor: skill.iconColor || '#2450FF',
                   }}
                 >
                   {skill.shortCode || skill.name.slice(0, 2)}
                 </div>
-                <span className="text-xs text-slate-400 text-right">
+                <span className="text-xs text-[#4E5970] text-right pt-1">
                   {skill.group}
                 </span>
               </div>
 
               <div>
-                <h3 className="font-display text-xl font-bold text-white mb-2">
+                <h3 className="font-display text-xl font-bold text-[#0D1429] mb-1.5">
                   {skill.name}
                 </h3>
                 {skill.description && (
-                  <p className="text-sm text-slate-400 leading-relaxed">
+                  <p className="text-sm text-[#4E5970] leading-relaxed">
                     {skill.description}
                   </p>
                 )}

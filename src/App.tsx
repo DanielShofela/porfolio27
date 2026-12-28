@@ -176,7 +176,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen bg-[#06070B] text-[#F5F7FB]">
+      <div className="min-h-screen bg-[#F2F4F8] text-[#0D1429]">
         {showIntro && settings.introEnabled && (
           <CinematicIntro onEnter={dismissIntro} onSkip={dismissIntro} />
         )}
@@ -194,13 +194,6 @@ export default function App() {
             onOpenProject={(proj) => setSelectedProject(proj)}
           />
 
-          <AboutSection profile={profile} skills={skills} />
-
-          <ExpertiseSection
-            categories={categories}
-            onFilterCategory={handleFilterFromExpertise}
-          />
-
           <WorksGallery
             projects={projects}
             categories={categories}
@@ -208,6 +201,13 @@ export default function App() {
             onChangeFilter={setActiveFilter}
             onOpenProject={(proj) => setSelectedProject(proj)}
           />
+
+          <ExpertiseSection
+            categories={categories}
+            onFilterCategory={handleFilterFromExpertise}
+          />
+
+          <AboutSection profile={profile} skills={skills} />
 
           <ToolkitSection skills={skills} />
 

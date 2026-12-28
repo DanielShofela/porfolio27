@@ -1,0 +1,204 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "Profile",
+      "description": "Publicly readable creator profile, portrait, biography, philosophy, and contact email.",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "roleTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "portraitUrl": { "type": "string", "maxLength": 1000 },
+        "portraitAlt": { "type": "string", "maxLength": 240 },
+        "shortBio": { "type": "string", "maxLength": 1500 },
+        "philosophy": { "type": "string", "maxLength": 1500 },
+        "location": { "type": "string", "maxLength": 120 },
+        "availability": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "whatsapp": { "type": "string", "maxLength": 80 },
+        "expertiseSummary": { "type": "array", "description": "Up to 10 discipline highlights" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "roleTitle", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Portfolio project and editorial case study document.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "year": { "type": "string", "minLength": 4, "maxLength": 16 },
+        "client": { "type": "string", "maxLength": 140 },
+        "shortDescription": { "type": "string", "maxLength": 600 },
+        "projectContext": { "type": "string", "maxLength": 3000 },
+        "creativeChallenge": { "type": "string", "maxLength": 3000 },
+        "creativeDirection": { "type": "string", "maxLength": 3000 },
+        "myContribution": { "type": "string", "maxLength": 2000 },
+        "creativeProcess": { "type": "string", "maxLength": 3000 },
+        "deliverables": { "type": "array", "description": "Up to 20 deliverables" },
+        "coverImage": { "type": "string", "maxLength": 1200 },
+        "coverAlt": { "type": "string", "maxLength": 240 },
+        "layoutFormat": { "type": "string", "enum": ["featured", "tall", "wide", "square", "compact", "full"] },
+        "accentColor": { "type": "string", "maxLength": 32 },
+        "isPlaceholder": { "type": "boolean" },
+        "gallery": { "type": "array", "description": "Up to 20 gallery items" },
+        "videos": { "type": "array", "description": "Up to 10 video items" },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "status": { "type": "string", "enum": ["Draft", "Published"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "slug", "category", "year", "featured", "sortOrder", "status", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Creative discipline categories used for expertise showcase and gallery filtering.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "maxLength": 8 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "filterLabel": { "type": "string", "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 600 },
+        "accentHex": { "type": "string", "maxLength": 16 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "sortOrder", "updatedAt"]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "Creative software and toolkit entries (no invented proficiency levels).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "group": { "type": "string", "maxLength": 80 },
+        "shortCode": { "type": "string", "maxLength": 8 },
+        "description": { "type": "string", "maxLength": 240 },
+        "iconColor": { "type": "string", "maxLength": 16 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "sortOrder", "updatedAt"]
+    },
+    "MediaItem": {
+      "title": "MediaItem",
+      "description": "Uploaded or externally linked image/video assets tracked in the admin media library.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "url": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "thumbnailUrl": { "type": "string", "maxLength": 1200 },
+        "publicId": { "type": "string", "maxLength": 260 },
+        "resourceType": { "type": "string", "enum": ["image", "video"] },
+        "alt": { "type": "string", "maxLength": 240 },
+        "title": { "type": "string", "maxLength": 160 },
+        "source": { "type": "string", "enum": ["cloudinary", "url", "local"] },
+        "width": { "type": "number" },
+        "height": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "url", "resourceType", "source", "createdAt"]
+    },
+    "SocialLink": {
+      "title": "SocialLink",
+      "description": "External contact and portfolio channels displayed in the Contact section.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "platform": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "handle": { "type": "string", "maxLength": 120 },
+        "url": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "platform", "label", "url", "sortOrder", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Visitor inquiry submitted via the public contact form (PII: admin-read only).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 180 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["Unread", "Read", "Archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "message", "status", "createdAt"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Public site configuration such as hero headlines, intro toggle, and SEO title.",
+      "type": "object",
+      "properties": {
+        "siteTitle": { "type": "string", "maxLength": 120 },
+        "heroHeadlineLine1": { "type": "string", "maxLength": 60 },
+        "heroHeadlineLine2": { "type": "string", "maxLength": 60 },
+        "heroSubtext": { "type": "string", "maxLength": 300 },
+        "introEnabled": { "type": "boolean" },
+        "contactHeadline": { "type": "string", "maxLength": 100 },
+        "contactSubtext": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteTitle", "introEnabled", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicitly authorized admin account UID marker (no client self-registration).",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/profile/{docId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Creator public biography and portrait (primary document: main)."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Portfolio works. Public can read/list only Published projects; admin has full CRUD."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Creative expertise disciplines and filter categories."
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/Skill" },
+      "description": "Creative software toolkit items."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaItem" },
+      "description": "Admin media library index."
+    },
+    "/socialLinks/{linkId}": {
+      "schema": { "$ref": "#/entities/SocialLink" },
+      "description": "Social and contact destination links."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "PII-isolated visitor inquiries. Public create only; admin read/update/delete."
+    },
+    "/settings/{docId}": {
+      "schema": { "$ref": "#/entities/Settings" },
+      "description": "Public site copy and presentation settings (primary document: site)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator lookup table. Closed to all client writes."
+    }
+  }
+}

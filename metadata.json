@@ -1,0 +1,6 @@
+{
+  "name": "SHOFELA — Creative Portfolio",
+  "description": "An experimental digital creative portfolio and interactive exhibition showcasing graphic design, branding, art direction, motion design, video editing, illustration, and social media design by SHOFELA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
